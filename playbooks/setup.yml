@@ -1,0 +1,18 @@
+---
+- name: Configure Ubuntu Server
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Update APT package cache
+      apt:
+        update_cache: yes
+
+    - name: Install basic utilities
+      apt:
+        name:
+          - curl
+          - wget
+          - git
+          - unzip
+        state: present
